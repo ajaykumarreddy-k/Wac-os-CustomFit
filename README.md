@@ -25,6 +25,8 @@
 - **Spam-safe & instant cancellation**: Rapid `Win` presses no longer slip past debounce; Windows Start/Search is dismissed immediately before opening WacOS Launchpad/Spotlight.
 - **Self-hosted updates**: `WacOSSettings`, `WacOSSetup`, and `WacOSTroca` pull releases and `atualizacao.json` from `ajaykumarreddy-k/Wac-os-CustomFit`.
 
+See **[FIXES_UPDATES_FEATURES.md](FIXES_UPDATES_FEATURES.md)** for the full breakdown of fixes, updates, and features.
+
 WacOS runs on top of Windows (same kernel, drivers and apps) and replaces what you see and touch: the menu bar,
 the Dock, Finder, Spotlight, Control Center, Notification Center, Mission Control, Launchpad, window title bars and a
 set of built-in apps. Pick the new macOS 27 **Golden Gate** look, the macOS Tahoe look with Liquid Glass, the
