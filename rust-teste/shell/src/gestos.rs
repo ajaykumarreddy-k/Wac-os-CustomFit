@@ -723,7 +723,7 @@ fn sync_config(quer_3_horiz: bool, quer_scrub: bool, quer_slide: bool, reduce_mo
 
 /// liga/desliga conforme o ajuste (na abertura do Shell e a cada ShellAjustesMudaram); thread da interface
 pub fn sync() {
-    let quer_3_horiz = ligado();
+    let quer_3_horiz = ligado() || crate::tiling::is_enabled();
     let quer_scrub = scrub_ligado();
     let target = dedos_alvo();
     let reduce_motion = anim::reduce_motion();
@@ -1093,14 +1093,18 @@ unsafe fn relatorio(st: &mut InputState, dev_key: isize, rep: &[u8]) {
             if ended3 {
                 st.horiz_3.reset();
             }
-        } else if quer_scrub {
+        } else if quer_scrub || crate::tiling::is_enabled() {
             if let SwipeAction::Horiz(dir) = st.swipe.feed(n, c, false, now_ms) {
                 st.tracker.reset();
                 st.down_swipe.reset();
                 if !st.wnd.0.is_null() {
                     let _ = KillTimer(st.wnd, T_SCRUB_END);
                 }
-                shell::na_interface(Box::new(move || troca(dir)));
+                if crate::tiling::is_enabled() {
+                    shell::na_interface(Box::new(move || crate::tiling::focus_step(dir > 0)));
+                } else {
+                    shell::na_interface(Box::new(move || troca(dir)));
+                }
                 return;
             }
         }

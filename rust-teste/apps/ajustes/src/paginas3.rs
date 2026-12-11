@@ -1888,8 +1888,8 @@ fn tiling_page() -> Page {
     p.groups.push(g(vec![
         flag1(&tr_pick("Tiling em fita com rolagem (85%)", "Scrolling Tape Tiling (PaperWM / Niri)"), "tiling_scrolling", "0"),
     ], &tr_pick("Scrolling Tape", "Scrolling Tape"), &tr_pick(
-        "Atalhos: Win+Alt+3 ligar/desligar · Win+Alt+R largura (25%–100%) · Win+Alt+H/L ou Setas focar · Win+Alt+Shift+Setas mover.",
-        "Shortcuts: Win+Alt+3 toggle · Win+Alt+R cycle width (25%–100%) · Win+Alt+H/L or Arrows focus · Win+Alt+Shift+Arrows move.",
+        "Atalhos: Win+Alt+3 ligar/desligar · Win+Tab / 3 dedos / Win+Setas navegar · Win+F ou Win+Cima tela cheia · Win+Baixo padrão (85%) · Win+Alt+Shift+Setas mover.",
+        "Shortcuts: Win+Alt+3 toggle · Win+Tab / 3-finger swipe / Win+Arrows navigate · Win+F or Win+Up full screen · Win+Down default (85%) · Win+Alt+Shift+Arrows move.",
     )));
     p
 }

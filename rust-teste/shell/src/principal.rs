@@ -635,6 +635,14 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
         return LRESULT(1);
     }
     if is(VK_TAB) && st.win_down && (!st.win_combo || st.win_eaten) {
+        if tiling::is_enabled() {
+            if down && !st.tab_held {
+                post(WM_APP_TILING, if shift { 7 } else { 6 }, 0);
+            }
+            st.tab_held = down;
+            eat(st);
+            return LRESULT(1);
+        }
         // Win+Tab: o Mission Control
         if down && !st.tab_held {
             post(WM_APP_MISSION, 0, 0);
@@ -715,11 +723,32 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
         }
     }
     if st.win_down && down && (is(VK_LEFT) || is(VK_RIGHT)) && !ctrl && !shift && !alt {
+        if tiling::is_enabled() {
+            if !st.win_combo {
+                eat(st);
+            }
+            post(WM_APP_TILING, if is(VK_LEFT) { 2 } else { 3 }, 0);
+            return LRESULT(1);
+        }
         // Win+←/→: metade da tela (o encaixe do Windows fica desligado enquanto o Shell roda)
         if !st.win_combo {
             eat(st);
         }
         post(WM_APP_SNAP, vk as usize, 0);
+        return LRESULT(1);
+    }
+    if tiling::is_enabled() && st.win_down && down && !ctrl && !alt && !shift && vk == 'F' as u32 {
+        if !st.win_combo {
+            eat(st);
+        }
+        post(WM_APP_TILING, 1, 0);
+        return LRESULT(1);
+    }
+    if tiling::is_enabled() && st.win_down && down && !ctrl && !alt && !shift && (is(VK_UP) || is(VK_DOWN)) {
+        if !st.win_combo {
+            eat(st);
+        }
+        post(WM_APP_TILING, if is(VK_UP) { 8 } else { 9 }, 0);
         return LRESULT(1);
     }
     if st.win_down && down && !st.win_combo && !ctrl && !alt && !shift && (is(VK_UP) || is(VK_DOWN)) {
@@ -2659,6 +2688,10 @@ unsafe extern "system" fn msg_proc(h: HWND, m: u32, w_: WPARAM, l: LPARAM) -> LR
                 3 => tiling::focus_step(true),
                 4 => tiling::move_step(false),
                 5 => tiling::move_step(true),
+                6 => tiling::focus_cycle(true),
+                7 => tiling::focus_cycle(false),
+                8 => tiling::set_fullscreen(true),
+                9 => tiling::set_fullscreen(false),
                 _ => {}
             }
             return LRESULT(0);

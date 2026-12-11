@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-71",
-  "name": "build-71 (wacos-akr)",
-  "published_at": "2026-12-12T00:45:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-71",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Added Scrolling Tape Tiling (PaperWM / Niri-style) ported from ajaykumarreddy-k/Akr-Dots-Linux: new windows append to a horizontal tape at 85% width (15% peek) and scroll into view.\n- Added System Settings > Desktop & Dock > Tiling on/off toggle (tiling_scrolling) and shortcuts (Win+Alt+3 toggle, Win+Alt+R cycle width, Win+Alt+H/L or Arrows focus, Win+Alt+Shift+Arrows move).\n- Includes all build-70 Win key / taskbar / Task Manager Start & Search collision fixes.",
+  "tag_name": "build-72",
+  "name": "build-72 (wacos-akr)",
+  "published_at": "2026-12-12T02:45:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-72",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Dedicated Tiling page in System Settings sidebar (Scrolling Tape Tiling on/off).\n- 1:1 PaperWM / Niri scrolling tape (85% default / 100% full, locked no-overlap, drag-to-front -> Tab #1, new windows append at end without full-screen flash).\n- Smooth 60fps DWM-batched animations (timeBeginPeriod(1) + BeginDeferWindowPos + SWP_ASYNCWINDOWPOS).\n- 3-finger horizontal touchpad swipe, Win+Tab / Win+Shift+Tab, Win+Arrows, Win+F / Win+Up (Full), Win+Down (Default), Alt+Tab scroll, and Win+Space / Win+D support.",
   "assets": [
     {
-      "name": "WacOS-build-71.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-71/WacOS-build-71.zip"
+      "name": "WacOS-build-72.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-72/WacOS-build-72.zip"
     }
   ]
 }
