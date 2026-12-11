@@ -8,6 +8,18 @@ This document tracks all custom fixes and updates built on top of WacOS.
 
 ---
 
+## `build-74` (`wacos-akr`) — RAM Optimization, Baked-In CustomFit Defaults & Release Binaries
+
+- **RAM Optimization (`rust-teste/shell/src/memoria.rs`):**
+  - Lowered `memoria_reservada` default from `200 MB` to `64 MB` (`48 MB` on 8 GB systems, `0 MB` on 4 GB systems).
+  - Lowered `soltar_tick` GPU/private release threshold from `24 MB` to `16 MB`.
+  - Reduced `HELPERS_EVERY` from `300 s` to `60 s` and added periodic `SetProcessWorkingSetSize` idle cold-page trimming on `WacOSShell`.
+- **Baked-In CustomFit Defaults (`rust-teste/comum/src/ajustes.rs`, `rust-teste/shell/src/shell.rs`):**
+  - Added `customfit_defaults()` so `WacOSShell.exe`, `WacOSSettings.exe`, and all workspace apps automatically inherit `ajaykumarreddy-k`'s active setup (Golden Gate, Dynamic Island notch, 3-finger gestures, Tiling & `Win+D` Mission Control, Chennai weather, Mumbai/London clocks, etc.) on any fresh install.
+- **Release Binaries:** Built `WacOSShell.exe` and `WacOSSettings.exe` (`WACOS_EDICAO_UNICA=1`) included in `releases/build-74/`.
+
+---
+
 ## `build-70` (`wacos-akr`) — Windows Key / Taskbar / Start & Search Collision Fix
 
 ### 1. Windows 11 Taskbar & Shell Flyout `Win` Key Guard

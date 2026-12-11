@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-73",
-  "name": "build-73 (wacos-akr)",
-  "published_at": "2026-12-12T03:05:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-73",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Added Win+D opens Mission Control on/off toggle in System Settings > Tiling (tiling_win_d_mission).\n- Includes all build-72 Scrolling Tape Tiling (PaperWM / Niri) and build-70 Win key / Start & Search collision fixes.",
+  "tag_name": "build-74",
+  "name": "build-74 (wacos-akr)",
+  "published_at": "2026-12-12T03:20:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-74",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Reduced WacOSShell RAM footprint (lowered pinned working set from 200 MB to 64 MB, tightened GPU/private release threshold to 16 MB, 60 s helper & idle working-set trimming).\n- Baked all current CustomFit settings (Golden Gate, Dynamic Island notch, 3-finger gestures, Chennai weather, Mumbai/London clocks, Tiling & Win+D Mission Control) into every binary via customfit_defaults().\n- Release .exe binaries included in releases/build-74/.",
   "assets": [
     {
-      "name": "WacOS-build-73.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-73/WacOS-build-73.zip"
+      "name": "WacOS-build-74.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-74/WacOS-build-74.zip"
     }
   ]
 }

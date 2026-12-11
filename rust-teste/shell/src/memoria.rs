@@ -35,7 +35,7 @@ use crate::{log, shell, ui};
 
 const T_MEM: usize = 0x4D454D;
 const NAP_AFTER: u32 = 30000; // escondido há 30 s
-const HELPERS_EVERY: u32 = 300000; // ajudantes: a cada 5 min
+const HELPERS_EVERY: u32 = 60000; // trim idle helpers & cold shell pages every 60 s
 
 #[derive(Default)]
 struct Nap {
@@ -344,7 +344,7 @@ fn soltar_tick(now: u32) {
     st.piso_priv = st.piso_priv.min(privada);
     let subiu = (gpu - st.piso_gpu).max((privada - st.piso_priv) / 2.0);
     let desde = if st.ultima_soltura == 0 { u32::MAX } else { now.wrapping_sub(st.ultima_soltura) };
-    if desde < 6000 || subiu < 24.0 {
+    if desde < 6000 || subiu < 16.0 {
         return;
     }
     let parado = ui::ms_desde_o_ultimo_desenho() >= 2500;
@@ -615,11 +615,11 @@ fn reserva_mb() -> i32 {
     let _ = unsafe { comum::windows::Win32::System::SystemInformation::GlobalMemoryStatusEx(&mut ms) };
     let gb = ms.ullTotalPhys as f64 / (1024.0 * 1024.0 * 1024.0);
     if gb <= 4.5 {
-        100
+        0
     } else if gb <= 8.5 {
-        150
+        48
     } else {
-        200
+        64
     }
 }
 fn protege_shell() {
@@ -716,6 +716,12 @@ unsafe extern "system" fn tick(_: HWND, _: u32, _: usize, _: u32) {
         ui::diag::relatorio();
     }
     helpers_tick(now);
+    // Periodically trim cold pages of the main Shell process when idle
+    if st.ticks % 30 == 0 && ui::ms_desde_o_ultimo_desenho() >= 5000 {
+        unsafe {
+            let _ = SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX);
+        }
+    }
 }
 unsafe extern "system" fn on_event(_: HWINEVENTHOOK, ev: u32, h: HWND, obj: i32, _: i32, _: u32, _: u32) {
     if obj != OBJID_WINDOW.0 || h.0.is_null() || (ev != EVENT_SYSTEM_FOREGROUND && ev != EVENT_SYSTEM_MINIMIZEEND) {

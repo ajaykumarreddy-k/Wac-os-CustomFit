@@ -305,9 +305,90 @@ impl EstiloBateria {
     }
 }
 
-/// Lê o ajustes.txt padrão (vazio se não abrir)
+/// Built-in CustomFit defaults for ajaykumarreddy-k (`wacos-akr`).
+/// Applied as the base map whenever `ajustes.txt` is missing or lacks a key.
+pub fn customfit_defaults() -> BTreeMap<String, String> {
+    let mut m = BTreeMap::new();
+    for &(k, v) in &[
+        ("ampliacao", "1"),
+        ("ampliacao_tamanho", "105"),
+        ("anim_velocidade", "83"),
+        ("animar_abertura", "0"),
+        ("atalho_mesa", "192"),
+        ("atalho_spotlight", "win+68"),
+        ("barra_altura", "menor"),
+        ("barra_cpu", "0"),
+        ("barra_disco", "0"),
+        ("barra_gpu", "0"),
+        ("barra_mac_propria", "0"),
+        ("barra_memoria", "0"),
+        ("barra_rede", "0"),
+        ("barra_todos_monitores", "0"),
+        ("barra_vidro", "0"),
+        ("cantos_dwm", "0"),
+        ("cantos_tela", "1"),
+        ("cantos_tela_raio", "12"),
+        ("destaque", "azul"),
+        ("dock_mapas", "1"),
+        ("estilo_icones", "padrao"),
+        ("explorer", "fundo"),
+        ("finder_padrao", "1"),
+        ("fontes_mac", "0"),
+        ("gesto_tres_dedos", "1"),
+        ("golden_gate", "1"),
+        ("idioma", "en"),
+        ("ilha", "1"),
+        ("ilha_contorno", "0"),
+        ("ilha_desvio_y", "0"),
+        ("ilha_escala", "120"),
+        ("ilha_estilo", "notch"),
+        ("ilha_ia", "0"),
+        ("ilha_mascote", "0"),
+        ("ilha_vidro", "0"),
+        ("leopard", "0"),
+        ("liquid_estilo", "nitido"),
+        ("liquid_glass", "1"),
+        ("memoria_reservada", "64"),
+        ("mesa_icones", "0"),
+        ("minimizar_efeito", "genio"),
+        ("neve", "0"),
+        ("ocultar", "inteligente"),
+        ("projetar_mac", "0"),
+        ("relogioCidades", "Mumbai|India Standard Time;Londres|GMT Standard Time"),
+        ("relogio_formato", "24"),
+        ("relogio_segundos", "0"),
+        ("semaforos_direita", "0"),
+        ("tamanho", "62"),
+        ("tempoCidade", "Chennai"),
+        ("tempoLat", "13.0878"),
+        ("tempoLon", "80.2785"),
+        ("tiling_scrolling", "1"),
+        ("tiling_win_d_mission", "1"),
+        ("vidro_tinta", "0.33"),
+        ("wacos_tarefa", "1"),
+        ("widget.calendario", "g:7,0"),
+        ("widget.lua.on", "0"),
+        ("widget.mundial", "g:8,0"),
+        ("widget.mundial.on", "0"),
+        ("widget.relogio", "g:8,0"),
+        ("widget.sol", "g:9,0"),
+        ("widget.tempo", "g:8,1"),
+        ("winx_mac", "0"),
+    ] {
+        m.insert(k.to_string(), v.to_string());
+    }
+    m
+}
+
+/// Lê o ajustes.txt padrão (usa customfit_defaults() como base e aplica ajustes.txt por cima)
 pub fn ler_padrao() -> BTreeMap<String, String> {
-    caminho_padrao().and_then(|p| ler(&p).ok()).unwrap_or_default()
+    let mut m = customfit_defaults();
+    if let Some(p) = caminho_padrao() {
+        if let Ok(disk) = ler(&p) {
+            m.extend(disk);
+        }
+    }
+    m
 }
 /// shell::Setting(chave, padrão) lendo o arquivo na hora
 pub fn setting(chave: &str, padrao: &str) -> String {

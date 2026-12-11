@@ -181,7 +181,7 @@ pub fn set_setting(key: &str, value: &str) {
 /// relê o ajustes.txt do zero (uma linha tirada do arquivo volta ao padrão)
 pub fn load_settings() {
     espera_ajustes();
-    let Ok(novo) = ajustes::ler(&settings_path()) else { return };
+    let novo = ajustes::ler_padrao();
     *SETTINGS.write().unwrap() = novo;
     GERACAO.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     crate::backdrop::reload();
@@ -189,7 +189,7 @@ pub fn load_settings() {
 }
 /// modo foto: os ajustes da pessoa lidos uma vez, com trocas só na memória
 pub fn settings_foto(trocas: &[(&str, &str)]) {
-    let mut m = ajustes::ler(&settings_path()).unwrap_or_default();
+    let mut m = ajustes::ler_padrao();
     for (k, v) in trocas {
         m.insert(k.to_string(), v.to_string());
     }
