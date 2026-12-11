@@ -899,7 +899,7 @@ fn register_uninstall() {
     reg_set_str(hk, UNINST_KEY, Some("Publisher"), "WacOS");
     reg_set_str(hk, UNINST_KEY, Some("DisplayIcon"), &format!("{setup},0"));
     reg_set_str(hk, UNINST_KEY, Some("InstallLocation"), &dest);
-    reg_set_str(hk, UNINST_KEY, Some("URLInfoAbout"), "https://github.com/renzyxreal/WacOS");
+    reg_set_str(hk, UNINST_KEY, Some("URLInfoAbout"), "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit");
     reg_set_str(hk, UNINST_KEY, Some("UninstallString"), &format!("\"{setup}\" --desinstalar"));
     reg_set_str(hk, UNINST_KEY, Some("ModifyPath"), &format!("\"{setup}\""));
     reg_set_dword(hk, UNINST_KEY, "NoRepair", 1);
@@ -1572,8 +1572,8 @@ fn check_github() {
     // tag_name, published_at, body e assets[].browser_download_url/digest/size). Cada fonte só pode mandar baixar
     // do próprio projeto (GitLab #3: a conta antiga renzyxx foi suspensa e nunca é usada).
     const FONTES: [(&str, &str, &str); 2] = [
-        ("api.github.com", "/repos/renzyxreal/WacOS/releases/latest", "https://github.com/renzyxreal/WacOS/releases/download/"),
-        ("gitlab.com", "/renzyx/WacOS/-/raw/main/atualizacao.json", "https://gitlab.com/renzyx/WacOS/"),
+        ("api.github.com", "/repos/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest", "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/"),
+        ("raw.githubusercontent.com", "/ajaykumarreddy-k/Wac-os-CustomFit/main/atualizacao.json", "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/"),
     ];
     let mut j = String::new();
     let mut origem = "";
@@ -1747,7 +1747,7 @@ fn package_matches(published: &str, actual: &str) -> bool {
 mod tests {
     use super::{package_matches, select_release_zip};
     const GOOD: &str = "debe85f48db809eaf93ae180e251699262a856ecc9ac49dda41976708137bd3b";
-    const ORIG: &str = "https://github.com/renzyxreal/WacOS/releases/download/";
+    const ORIG: &str = "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/";
     #[test]
     fn accepts_a_matching_digest_in_any_case() {
         assert!(package_matches(GOOD, GOOD));
@@ -2744,7 +2744,7 @@ fn next() {
             return;
         }
         Page::Error => {
-            shell_open("https://github.com/renzyxreal/WacOS", None);
+            shell_open("https://github.com/ajaykumarreddy-k/Wac-os-CustomFit", None);
             unsafe {
                 let _ = PostMessageW(a().hwnd, WM_CLOSE, WPARAM(0), LPARAM(0));
             }

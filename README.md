@@ -2,23 +2,28 @@
 
 <img src="docs/logo-256.png" alt="WacOS logo" width="128" height="128">
 
-# WacOS
+# WacOS CustomFit (`wacos-akr`)
+
+**CustomFit maintained by [ajaykumarreddy-k](https://github.com/ajaykumarreddy-k) — ongoing fixes, hardening, and new features.**
+
+> **Source / Upstream:** Based on **[renzyxreal/WacOS](https://github.com/renzyxreal/WacOS)** (originally built up to `build-69`). This repository (`Wac-os-CustomFit`, starting at `build-70`) continues with custom fixes, updates, and new features, and delivers updates directly from `ajaykumarreddy-k/Wac-os-CustomFit`.
 
 **macOS on top of Windows 11: menu bar, Dock, Finder, Spotlight, Control Center and Liquid Glass, in native Rust.**
 
-[![Stars](https://img.shields.io/github/stars/renzyxreal/WacOS?style=flat&logo=github&label=Stars)](https://github.com/renzyxreal/WacOS/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/renzyxreal/WacOS/total?style=flat&logo=github&label=Downloads)](https://github.com/renzyxreal/WacOS/releases)
-[![Forks](https://img.shields.io/github/forks/renzyxreal/WacOS?style=flat&logo=github&label=Forks)](https://github.com/renzyxreal/WacOS/forks)
-[![Latest build](https://img.shields.io/github/v/release/renzyxreal/WacOS?style=flat&label=Build)](https://github.com/renzyxreal/WacOS/releases/latest)
-[![Also on GitLab](https://img.shields.io/badge/also_on-GitLab-FC6D26?style=flat&logo=gitlab&logoColor=white)](https://gitlab.com/renzyx/WacOS)
+[![Latest build](https://img.shields.io/github/v/release/ajaykumarreddy-k/Wac-os-CustomFit?style=flat&label=Build)](https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?style=flat&logo=windows11&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-native-B7410E?style=flat&logo=rust&logoColor=white)
 
-[![Download WacOS](https://img.shields.io/badge/DOWNLOAD-WacOS_for_Windows_11-0A84FF?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/renzyxreal/WacOS/releases/latest)
-[![Join the WacOS Discord](https://img.shields.io/badge/DISCORD-Join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/bDVydgSKPv)
-[![Buy me a coffee](https://img.shields.io/badge/BUY_ME_A_COFFEE-renzyx-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/renzyx)
+[![Download WacOS CustomFit](https://img.shields.io/badge/DOWNLOAD-WacOS_CustomFit-0A84FF?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest)
+[![Upstream Source](https://img.shields.io/badge/Upstream-renzyxreal%2FWacOS-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/renzyxreal/WacOS)
 
 </div>
+
+### What's in CustomFit (`wacos-akr` / `build-70`)
+- **CustomFit user**: `ajaykumarreddy-k`
+- **No Win11 Start / Search collision**: Holds `Win` when Windows 11 taskbar or shell flyouts are focused (`is_win_shell_fg`), and unconditionally intercepts & dismisses Windows Start/Search (`StartMenuExperienceHost.exe`, `SearchHost.exe`, `SearchApp.exe`) even when elevated apps like Task Manager block `WH_KEYBOARD_LL` / `RIDEV_INPUTSINK` via UIPI.
+- **Spam-safe & instant cancellation**: Rapid `Win` presses no longer slip past debounce; Windows Start/Search is dismissed immediately before opening WacOS Launchpad/Spotlight.
+- **Self-hosted updates**: `WacOSSettings`, `WacOSSetup`, and `WacOSTroca` pull releases and `atualizacao.json` from `ajaykumarreddy-k/Wac-os-CustomFit`.
 
 WacOS runs on top of Windows (same kernel, drivers and apps) and replaces what you see and touch: the menu bar,
 the Dock, Finder, Spotlight, Control Center, Notification Center, Mission Control, Launchpad, window title bars and a

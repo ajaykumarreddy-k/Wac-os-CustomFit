@@ -340,7 +340,7 @@ $tmp = Join-Path $env:TEMP ('wacos-rust-' + [guid]::NewGuid().ToString('N')); Ne
 try {
   # primeiro a release mais nova do GitHub; sem resposta ou sem release, o atualizacao.json do GitLab
   $j = $null
-  foreach ($api in 'https://api.github.com/repos/renzyxreal/WacOS/releases/latest', 'https://gitlab.com/renzyx/WacOS/-/raw/main/atualizacao.json') {
+  foreach ($api in 'https://api.github.com/repos/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest', 'https://raw.githubusercontent.com/ajaykumarreddy-k/Wac-os-CustomFit/main/atualizacao.json') {
     try { $j = & curl.exe -sL -H 'User-Agent: WacOS' $api | ConvertFrom-Json } catch { $j = $null }
     if ($j -and $j.tag_name) { break }
   }

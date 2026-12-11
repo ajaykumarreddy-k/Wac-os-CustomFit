@@ -696,7 +696,7 @@ fn upd_check() {
             let versao = std::fs::read_to_string(format!("{}\\versao.txt", bin_dir())).unwrap_or_default();
             u.atual = versao.trim_start_matches('\u{feff}').lines().next().unwrap_or("").trim().to_string();
             // primeiro a release mais nova do GitHub; sem resposta ou sem release, o atualizacao.json do GitLab
-            let achou = [("api.github.com", "/repos/renzyxreal/WacOS/releases/latest"), ("gitlab.com", "/renzyx/WacOS/-/raw/main/atualizacao.json")]
+            let achou = [("api.github.com", "/repos/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest"), ("raw.githubusercontent.com", "/ajaykumarreddy-k/Wac-os-CustomFit/main/atualizacao.json")]
                 .into_iter()
                 .filter_map(|(h, p)| comum::rede::get(h, p, "WacOS", 4 << 20))
                 .find(|b| !comum::rede::json_field(&String::from_utf8_lossy(b), "tag_name").is_empty());
@@ -781,7 +781,7 @@ pub fn atualizacao() -> Page {
             let setup = format!("{}\\WacOSSetup.exe", upd_root());
             if !std::path::Path::new(&upd_script()).exists() {
                 // issue #326: sem a instalação normal, a página da versão nova (o WacOS-Rust.zip está nela)
-                shell_open("https://github.com/renzyxreal/WacOS", None);
+                shell_open("https://github.com/ajaykumarreddy-k/Wac-os-CustomFit", None);
                 return;
             }
             if std::path::Path::new(&setup).exists() {

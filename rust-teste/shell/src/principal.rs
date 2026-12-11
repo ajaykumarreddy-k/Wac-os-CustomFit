@@ -314,6 +314,30 @@ fn le_atalho_spot() -> i32 {
         _ => 0,
     }
 }
+/// Windows shell, desktop, taskbar, and flyout foreground windows where letting VK_LWIN down
+/// pass through causes Windows 11 to open Start even after injecting the 0xE8 dummy key.
+unsafe fn is_win_shell_fg(h: HWND) -> bool {
+    if h.0.is_null() {
+        return false;
+    }
+    if mesa::is_desk_window(h) {
+        return true;
+    }
+    let root = GetAncestor(h, GA_ROOT);
+    let target = if root.0.is_null() { h } else { root };
+    let cls = shell::class_name(target);
+    matches!(
+        cls.as_str(),
+        "Shell_TrayWnd"
+            | "Shell_SecondaryTrayWnd"
+            | "NotifyIconOverflowWindow"
+            | "TopLevelWindowForOverflowXamlIsland"
+            | "ControlCenterWindow"
+            | "XamlExplorerHostIslandWindow"
+            | "TaskListThumbnailWnd"
+            | "Windows.UI.Core.CoreWindow"
+    )
+}
 unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     GANCHO_VISTO.store(GetTickCount(), Ordering::Relaxed);
     let next = || CallNextHookEx(HHOOK(KB_HOOK.load(Ordering::Relaxed) as *mut _), code, w, l);
@@ -485,7 +509,7 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
                 // inteiro fica com o Shell (o Windows não o vê, então não tem Iniciar para abrir)
                 win_marca_desceu();
                 let painel = crate::launchpad::is_open() || crate::spotlight::is_open();
-                *st = Kb { win_down: true, win_combo: mods(), win_vk: vk, win_at: k.time, cap_key: st.cap_key, mac_key_vk: st.mac_key_vk, spot_segura: st.spot_segura, finder_held: st.finder_held, win_engolido: painel, win_segurado: !painel && mesa::is_desk_window(GetForegroundWindow()), ..Default::default() };
+                *st = Kb { win_down: true, win_combo: mods(), win_vk: vk, win_at: k.time, cap_key: st.cap_key, mac_key_vk: st.mac_key_vk, spot_segura: st.spot_segura, finder_held: st.finder_held, win_engolido: painel, win_segurado: !painel && is_win_shell_fg(GetForegroundWindow()), ..Default::default() };
             }
             if st.win_engolido {
                 return LRESULT(1);
@@ -502,7 +526,7 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
                 // o Windows nunca viu este Win: basta engolir o soltar (sem Iniciar, sem a tecla muda)
                 st.win_segurado = false;
                 let ja_fechou = GetTickCount().wrapping_sub(crate::shell::FECHADO_PELO_WIN.load(Ordering::Relaxed)) < 700;
-                let toque = k.time.wrapping_sub(st.win_at) <= 1000 || mesa::is_desk_window(GetForegroundWindow());
+                let toque = k.time.wrapping_sub(st.win_at) <= 1000 || is_win_shell_fg(GetForegroundWindow());
                 if !ja_fechou && !st.win_combo && toque {
                     dispara_win_sozinha();
                 }
@@ -510,6 +534,7 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
             }
             if !st.win_combo && k.time.wrapping_sub(st.win_at) <= 1000 {
                 // sozinha: a ação escolhida em Ajustes > Teclado (padrão: Launchpad; issue #568 pediu o Spotlight)
+                ULTIMO_WIN.store(GetTickCount(), Ordering::Relaxed);
                 dispara_win_sozinha();
             }
             // combinação que foi para o Windows (Win+V, Win+.): ele mesmo não abre o Iniciar (issue #27)
@@ -961,16 +986,24 @@ unsafe extern "system" fn iniciar_evento(_: HWINEVENTHOOK, _ev: u32, h: HWND, ob
     if !FULL_HOOK.load(Ordering::Relaxed) {
         return;
     }
-    if GetTickCount().wrapping_sub(ULTIMO_WIN.load(Ordering::Relaxed)) > 1500 {
-        return;
-    }
     let mut pid = 0u32;
     GetWindowThreadProcessId(h, Some(&mut pid));
     let exe = crate::apps::exe_of_pid(pid).to_lowercase();
     if !crate::spotlight::e_iniciar_windows(&exe) {
         return;
     }
+    static ULTIMO_FECHO: AtomicU32 = AtomicU32::new(0);
+    let agora = GetTickCount();
+    let win_recente = agora.wrapping_sub(ULTIMO_WIN.load(Ordering::Relaxed)) <= 1500;
     ULTIMO_WIN.store(0, Ordering::Relaxed);
+    if !win_recente {
+        WIN_ACAO_FEITA.store(false, Ordering::Relaxed);
+    }
+    if agora.wrapping_sub(ULTIMO_FECHO.load(Ordering::Relaxed)) < 120 {
+        crate::spotlight::fecha_iniciar_windows();
+        return;
+    }
+    ULTIMO_FECHO.store(agora, Ordering::Relaxed);
     log_fora("teclado: o Iniciar/Pesquisa do Windows abriu com o Win; fechado".into());
     if !PAINEL_NO_WIN.load(Ordering::Relaxed) && !crate::launchpad::is_open() && !crate::spotlight::is_open() {
         // uma vez por aperto (#122), e só depois que o Iniciar do Windows saiu da frente (#183): a vez é marcada já,
@@ -996,6 +1029,7 @@ unsafe fn trata_tecla_crua(vkey: u16, solta: bool, dispositivo_real: bool, t: u3
         if e_win && !solta {
             if !WIN_SOZINHO.swap(true, Ordering::Relaxed) {
                 win_marca_desceu();
+                ULTIMO_WIN.store(GetTickCount(), Ordering::Relaxed);
                 PAINEL_NO_WIN.store(crate::launchpad::is_open() || crate::spotlight::is_open(), Ordering::Relaxed);
             }
         } else if e_win && solta {
@@ -1009,6 +1043,7 @@ unsafe fn trata_tecla_crua(vkey: u16, solta: bool, dispositivo_real: bool, t: u3
             }
         } else if !solta {
             WIN_SOZINHO.store(false, Ordering::Relaxed);
+            ULTIMO_WIN.store(0, Ordering::Relaxed);
         }
     }
     // teclas falsas (0xFF) e as nossas injetadas (a tecla muda 0xE8) não contam
@@ -1215,7 +1250,9 @@ fn key_thread() {
         // o vigia do Iniciar do Windows (pedido de 02/12/2026) numa thread só dele: a cada troca de janela da frente ele
         // pergunta o programa dela, e isso na thread do gancho do teclado o atrasava (o Windows pulava a tecla seguinte)
         std::thread::spawn(|| {
+            const EVENT_OBJECT_UNCLOAKED: u32 = 0x8018;
             let _ = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, None, Some(iniciar_evento), 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+            let _ = SetWinEventHook(EVENT_OBJECT_UNCLOAKED, EVENT_OBJECT_UNCLOAKED, None, Some(iniciar_evento), 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
             let mut m = MSG::default();
             while GetMessageW(&mut m, None, 0, 0).as_bool() {
                 DispatchMessageW(&m);

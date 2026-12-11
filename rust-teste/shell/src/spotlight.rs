@@ -4861,43 +4861,112 @@ unsafe extern "system" fn proc_(h: HWND, m: u32, w: WPARAM, mut l: LPARAM) -> LR
 pub fn fecha_iniciar_windows() {
     fecha_iniciar_windows_e(|| {});
 }
+unsafe fn janelas_iniciar_windows() -> Vec<HWND> {
+    struct Ctx {
+        out: Vec<HWND>,
+    }
+    unsafe extern "system" fn cb(h: HWND, l: LPARAM) -> BOOL {
+        if !IsWindowVisible(h).as_bool() {
+            return TRUE;
+        }
+        let mut cloak = 0u32;
+        let _ = DwmGetWindowAttribute(h, DWMWA_CLOAKED, &mut cloak as *mut _ as *mut c_void, 4);
+        if cloak != 0 {
+            return TRUE;
+        }
+        let mut pid = 0u32;
+        GetWindowThreadProcessId(h, Some(&mut pid));
+        if pid != 0 {
+            let exe = crate::apps::exe_of_pid(pid).to_lowercase();
+            if e_iniciar_windows(&exe) {
+                let ctx = &mut *(l.0 as *mut Ctx);
+                ctx.out.push(h);
+            }
+        }
+        TRUE
+    }
+    let mut ctx = Ctx { out: Vec::new() };
+    let _ = EnumWindows(Some(cb), LPARAM(&mut ctx as *mut _ as isize));
+    ctx.out
+}
 /// o mesmo, e faz `depois` só quando o do Windows saiu da frente: aberto junto, o Spotlight não ganhava o teclado e os
 /// dois fechavam
 pub fn fecha_iniciar_windows_e(depois: impl FnOnce() + Send + 'static) {
     std::thread::spawn(move || unsafe {
         let mut depois = Some(depois);
-        let do_windows = || {
+        let do_windows = || -> Option<HWND> {
+            let fg = GetForegroundWindow();
+            if fg.0.is_null() {
+                return None;
+            }
             let mut pid = 0u32;
-            GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid));
+            GetWindowThreadProcessId(fg, Some(&mut pid));
             let exe = crate::apps::exe_of_pid(pid).to_lowercase();
-            e_iniciar_windows(&exe)
+            e_iniciar_windows(&exe).then_some(fg)
         };
         let mut fora = 0;
-        for _ in 0..15 {
-            if do_windows() {
+        for _ in 0..40 {
+            let fg_win = do_windows();
+            let vis = janelas_iniciar_windows();
+            if fg_win.is_some() || !vis.is_empty() {
                 fora = 0;
+                if fg_win.is_none() {
+                    if let Some(&w) = vis.first() {
+                        let _ = SetForegroundWindow(w);
+                    }
+                }
                 let mut e = [INPUT::default(), INPUT::default()];
                 for (i, x) in e.iter_mut().enumerate() {
                     x.r#type = INPUT_KEYBOARD;
                     x.Anonymous.ki = KEYBDINPUT { wVk: VK_ESCAPE, dwFlags: if i == 1 { KEYEVENTF_KEYUP } else { KEYBD_EVENT_FLAGS(0) }, ..Default::default() };
                 }
                 SendInput(&e, std::mem::size_of::<INPUT>() as i32);
-                std::thread::sleep(std::time::Duration::from_millis(250));
+                let desk = GetShellWindow();
+                if !desk.0.is_null() {
+                    let _ = SetForegroundWindow(desk);
+                }
+                for &w in &vis {
+                    let _ = ShowWindowAsync(w, SW_HIDE);
+                }
+                let mut pids = Vec::new();
+                if let Some(w) = fg_win {
+                    let mut p = 0u32;
+                    GetWindowThreadProcessId(w, Some(&mut p));
+                    if p != 0 && !pids.contains(&p) {
+                        pids.push(p);
+                    }
+                }
+                for &w in &vis {
+                    let mut p = 0u32;
+                    GetWindowThreadProcessId(w, Some(&mut p));
+                    if p != 0 && !pids.contains(&p) {
+                        pids.push(p);
+                    }
+                }
+                for p in pids {
+                    if let Ok(hproc) = OpenProcess(PROCESS_TERMINATE, false, p) {
+                        let _ = TerminateProcess(hproc, 0);
+                        let _ = CloseHandle(hproc);
+                    }
+                }
+                std::thread::sleep(std::time::Duration::from_millis(15));
             } else {
                 fora += 1;
-                if fora == 2 {
+                if fora == 1 {
                     if let Some(f) = depois.take() {
                         f();
                     }
                 }
-                if fora >= 4 {
+                if fora >= 2 {
                     break;
                 }
-                std::thread::sleep(std::time::Duration::from_millis(100));
+                std::thread::sleep(std::time::Duration::from_millis(15));
             }
         }
         if let Some(f) = depois {
-            f(); // ele não saiu em ~1,5 s: faz mesmo assim
+            if do_windows().is_none() && janelas_iniciar_windows().is_empty() {
+                f();
+            }
         }
     });
 }
