@@ -11,7 +11,7 @@
 Ported from **[ajaykumarreddy-k/Akr-Dots-Linux](https://github.com/ajaykumarreddy-k/Akr-Dots-Linux)** (`features.md` / `settings.lua` / `window_actions.lua`):
 
 - **System Settings Page:**
-  - Dedicated **Tiling** page in the System Settings sidebar (`rust-teste/apps/ajustes/src/paginas3.rs`) with the **Scrolling Tape Tiling (PaperWM / Niri)** on/off toggle (`tiling_scrolling`).
+  - Dedicated **Tiling** page in the System Settings sidebar (`rust-teste/apps/ajustes/src/paginas3.rs`) with the **Scrolling Tape Tiling (PaperWM / Niri)** on/off toggle (`tiling_scrolling`) and **Win+D opens Mission Control** on/off toggle (`tiling_win_d_mission`).
 - **Horizontal Scrolling Tape Engine (`rust-teste/shell/src/tiling.rs`):**
   - New eligible windows append to the end of the active monitor's horizontal tape at **Default (`85%`) width**, leaving **15%** visible for the adjacent column (`fullscreen_on_one_column = false`), and immediately size to `85%` before sliding smoothly into view (no full-screen flash or overlap).
   - Locked non-overlapping tiles: widths are locked to **Default (`85%`)** or **Full (`100%`)** only; dragging a window to the front/left third reorders it to **Tab #1** at Default (`85%`) size.

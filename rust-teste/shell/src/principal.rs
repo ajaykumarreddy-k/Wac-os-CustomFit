@@ -74,6 +74,7 @@ static ALT_TAB: AtomicBool = AtomicBool::new(false);
 static KB_HOOK: AtomicIsize = AtomicIsize::new(0);
 static MAC_KEYS: AtomicBool = AtomicBool::new(true);
 static WIN_H_VOZ: AtomicBool = AtomicBool::new(false);
+static WIN_D_MISSION: AtomicBool = AtomicBool::new(false);
 /// issue #91: Ajustes > Teclado > "Alt+Tab: seletor de apps do Mac" (seletor_mac=0 deixa o Alt+Tab para o Windows)
 static SELETOR_MAC: AtomicBool = AtomicBool::new(true);
 /// Ajustes > Teclado > "Alt+Tab: seletor do Mac também em jogos" (07/12/2026, pedido do usuário). Desligado (seletor_jogo=0)
@@ -845,7 +846,11 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     }
     if st.win_down && down && !st.win_combo && vk == 'D' as u32 && !shift && !ctrl {
         eat(st);
-        post(WM_APP_WINKEY, vk as usize, 0);
+        if WIN_D_MISSION.load(Ordering::Relaxed) {
+            post(WM_APP_MISSION, 0, 0);
+        } else {
+            post(WM_APP_WINKEY, vk as usize, 0);
+        }
         return LRESULT(1);
     }
     if st.win_down && down && !st.win_combo && vk == 'X' as u32 && !shift && !ctrl && !alt && crate::winx::ligado() {
@@ -2150,6 +2155,7 @@ fn refresh_keyboard_flags(so_dock: bool) {
     SIRI_PRONTA.store(siri::pronta(), Ordering::Relaxed);
     MAC_KEYS.store(!so_dock && shell::setting("atalhos_mac", "1") == "1", Ordering::Relaxed);
     WIN_H_VOZ.store(shell::setting("atalho_win_h", "ocultar") == "voz", Ordering::Relaxed);
+    WIN_D_MISSION.store(shell::setting("tiling_win_d_mission", "0") == "1", Ordering::Relaxed);
     SELETOR_MAC.store(shell::setting("seletor_mac", "1") != "0", Ordering::Relaxed);
     SELETOR_JOGO.store(shell::setting("seletor_jogo", "1") != "0", Ordering::Relaxed);
     ALT_CRASE.store(shell::setting("alternar_janelas_app", "1") != "0", Ordering::Relaxed);

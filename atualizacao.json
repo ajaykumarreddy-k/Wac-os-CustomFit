@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-72",
-  "name": "build-72 (wacos-akr)",
-  "published_at": "2026-12-12T02:45:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-72",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Dedicated Tiling page in System Settings sidebar (Scrolling Tape Tiling on/off).\n- 1:1 PaperWM / Niri scrolling tape (85% default / 100% full, locked no-overlap, drag-to-front -> Tab #1, new windows append at end without full-screen flash).\n- Smooth 60fps DWM-batched animations (timeBeginPeriod(1) + BeginDeferWindowPos + SWP_ASYNCWINDOWPOS).\n- 3-finger horizontal touchpad swipe, Win+Tab / Win+Shift+Tab, Win+Arrows, Win+F / Win+Up (Full), Win+Down (Default), Alt+Tab scroll, and Win+Space / Win+D support.",
+  "tag_name": "build-73",
+  "name": "build-73 (wacos-akr)",
+  "published_at": "2026-12-12T03:05:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-73",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Added Win+D opens Mission Control on/off toggle in System Settings > Tiling (tiling_win_d_mission).\n- Includes all build-72 Scrolling Tape Tiling (PaperWM / Niri) and build-70 Win key / Start & Search collision fixes.",
   "assets": [
     {
-      "name": "WacOS-build-72.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-72/WacOS-build-72.zip"
+      "name": "WacOS-build-73.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-73/WacOS-build-73.zip"
     }
   ]
 }
