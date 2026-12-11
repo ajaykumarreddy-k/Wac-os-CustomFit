@@ -1849,6 +1849,7 @@ pub fn sidebar_items() -> &'static mut Vec<SideItem> {
         it("Central de Controle", 0xE9E9, C_GRAY, central_controle, 1, "barra de menus relógio ícones microfone câmera", "central"),
         it("Ilha Dinâmica", 0xE7F4, 0x1C1C1E, ilha_dinamica, 1, "notch ilha dinâmica música timer copiado estante", "ilha"),
         it("Mesa e Dock", 0xE7F4, 0x1C1C1E, mesa_dock, 1, "dock tamanho ampliação ocultar janelas", "dock"),
+        it("Tiling", 0xE8A9, C_BLUE, tiling_page, 1, "tiling scrolling paperwm niri janelas windows tape", "tiling"),
         it("Telas", 0xE706, C_BLUE, telas, 1, "monitor brilho resolução escala night shift luz noturna hdr rotação orientação display", "telas"),
         it("Protetor de Tela", 0xE8B9, C_CYAN, protetor, 1, "proteção de tela", "protetor"),
         it("Spotlight", 0xE721, C_GRAY, spotlight, 1, "pesquisa busca índice atalhos palavra-chave keyword shortcuts", "spotlight"),
@@ -1873,6 +1874,25 @@ pub fn sidebar_items() -> &'static mut Vec<SideItem> {
     ];
     items
 }
+fn tiling_page() -> Page {
+    let mut p = Page::default();
+    p.groups.push(plain(hero(
+        0xE8A9,
+        C_BLUE,
+        "Tiling",
+        &tr_pick(
+            "Fita horizontal com rolagem (estilo PaperWM / Niri, de Akr-Dots-Linux): novas janelas entram a 85% da largura e rolam para o foco.",
+            "PaperWM / Niri-style horizontal scrolling tape (from Akr-Dots-Linux): new windows open at 85% width and scroll into view.",
+        ),
+    )));
+    p.groups.push(g(vec![
+        flag1(&tr_pick("Tiling em fita com rolagem (85%)", "Scrolling Tape Tiling (PaperWM / Niri)"), "tiling_scrolling", "0"),
+    ], &tr_pick("Scrolling Tape", "Scrolling Tape"), &tr_pick(
+        "Atalhos: Win+Alt+3 ligar/desligar · Win+Alt+R largura (25%–100%) · Win+Alt+H/L ou Setas focar · Win+Alt+Shift+Setas mover.",
+        "Shortcuts: Win+Alt+3 toggle · Win+Alt+R cycle width (25%–100%) · Win+Alt+H/L or Arrows focus · Win+Alt+Shift+Arrows move.",
+    )));
+    p
+}
 /// SF Symbol usado no Ajustes do Sequoia para cada item (nome do .svg em icones\simbolos)
 pub fn symbol_for(label: &str) -> String {
     const M: &[(&str, &str)] = &[
@@ -1880,7 +1900,7 @@ pub fn symbol_for(label: &str) -> String {
         ("Geral", "gearshape.fill"), ("Experimental", "sparkles"), ("Acessibilidade", "accessibility"), ("Aparência", "circle.lefthalf.filled"),
         ("Apple Intelligence e Siri", "apple.intelligence"), ("Siri", "apple.intelligence"), ("Assistente e Fala", "apple.intelligence"), ("Central de Controle", "switch.2"),
         ("Ilha Dinâmica", "menubar.dock.rectangle"), ("Mostrar o uso do microfone e da câmera", "microphone.fill"),
-        ("Mesa e Dock", "dock.rectangle"), ("Telas", "sun.max.fill"), ("Protetor de Tela", "photo.on.rectangle.angled"),
+        ("Mesa e Dock", "dock.rectangle"), ("Tiling", "rectangle.split.2x1"), ("Telas", "sun.max.fill"), ("Protetor de Tela", "photo.on.rectangle.angled"),
         ("Spotlight", "magnifyingglass"), ("Imagem de Fundo", "camera.macro"), ("Notificações", "bell.badge.fill"),
         ("Som", "speaker.wave.3.fill"), ("Foco", "moon.fill"), ("Tempo de Uso", "hourglass"), ("Tela Bloqueada", "lock.fill"),
         ("Privacidade e Segurança", "hand.raised.fill"), ("Touch ID e Senha", "touchid"), ("Windows Hello e Senha", "touchid"),
