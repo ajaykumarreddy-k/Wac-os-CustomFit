@@ -4,22 +4,7 @@
 **Upstream Source:** [renzyxreal/WacOS](https://github.com/renzyxreal/WacOS) (synced up to `build-69`)  
 **CustomFit Repository:** [ajaykumarreddy-k/Wac-os-CustomFit](https://github.com/ajaykumarreddy-k/Wac-os-CustomFit) (starting at `build-70`)
 
-This document tracks all custom fixes, updates, and features built on top of WacOS.
-
----
-
-## `build-71` (`wacos-akr`) — Scrolling Tape Tiling (PaperWM / Niri)
-
-Ported from **[ajaykumarreddy-k/Akr-Dots-Linux](https://github.com/ajaykumarreddy-k/Akr-Dots-Linux)** (`features.md` / `settings.lua` / `window_actions.lua`):
-- **System Settings toggle:** Added a **Tiling** section (`Scrolling Tape Tiling (PaperWM / Niri)`, off by default, setting `tiling_scrolling`) in `rust-teste/apps/ajustes/src/paginas3.rs` (`L462-L468`).
-- **Horizontal Scrolling Tape Engine:** Added `rust-teste/shell/src/tiling.rs`:
-  - New eligible windows append to the active monitor's horizontal tape at **85% (`0.85`) width**, leaving **15%** visible for the adjacent column (`fullscreen_on_one_column = false`).
-  - Automatically scrolls the tape via `BeginDeferWindowPos` / `DeferWindowPos` when a new window opens or gains focus (`EVENT_SYSTEM_FOREGROUND`, `EVENT_OBJECT_SHOW`, `EVENT_OBJECT_DESTROY`).
-  - **Shortcuts** (wired in `rust-teste/shell/src/principal.rs`):
-    - `Win+Alt+3` — Toggle Scrolling Tape Tiling on/off
-    - `Win+Alt+R` — Cycle active column width (`0.25`, `0.33`, `0.50`, `0.66`, `0.75`, `0.85`, `1.0`)
-    - `Win+Alt+H` / `L` or `Win+Alt+Left` / `Right` — Focus left / right column on the tape
-    - `Win+Alt+Shift+Left` / `Right` (or `,` / `.`) — Move/swap column left / right on the tape
+This document tracks all custom fixes and updates built on top of WacOS.
 
 ---
 
