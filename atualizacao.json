@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-70",
-  "name": "build-70 (wacos-akr)",
-  "published_at": "2026-12-12T00:15:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-70",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS (build-69).\n\n- Fixed Win key collision when Windows 11 taskbar or shell flyouts are focused (is_win_shell_fg).\n- Fixed elevated foreground apps (such as Task Manager) bypassing WH_KEYBOARD_LL and RIDEV_INPUTSINK via UIPI: WacOS now intercepts Windows Start/Search activation/uncloaking unconditionally and cancels it immediately before opening WacOS Launchpad/Spotlight.\n- Spam-safe Win key handling and instant Start/Search dismissal.\n- Self-hosted update feed pointed to ajaykumarreddy-k/Wac-os-CustomFit.",
+  "tag_name": "build-71",
+  "name": "build-71 (wacos-akr)",
+  "published_at": "2026-12-12T00:45:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-71",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Added Scrolling Tape Tiling (PaperWM / Niri-style) ported from ajaykumarreddy-k/Akr-Dots-Linux: new windows append to a horizontal tape at 85% width (15% peek) and scroll into view.\n- Added System Settings > Desktop & Dock > Tiling on/off toggle (tiling_scrolling) and shortcuts (Win+Alt+3 toggle, Win+Alt+R cycle width, Win+Alt+H/L or Arrows focus, Win+Alt+Shift+Arrows move).\n- Includes all build-70 Win key / taskbar / Task Manager Start & Search collision fixes.",
   "assets": [
     {
-      "name": "WacOS-build-70.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-70/WacOS-build-70.zip"
+      "name": "WacOS-build-71.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-71/WacOS-build-71.zip"
     }
   ]
 }

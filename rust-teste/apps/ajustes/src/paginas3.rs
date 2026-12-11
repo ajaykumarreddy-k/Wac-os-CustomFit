@@ -459,6 +459,13 @@ pub fn mesa_dock() -> Page {
         flag("Mostrar o Finder no Alt+Tab mesmo sem janelas", "seletor_finder", "1", ""),
         uri("Navegador padrão", "ms-settings:defaultapps", 0, 0),
     ], "Janelas", ""));
+    // Tiling (PaperWM / Niri-style Scrolling Tape from Akr-Dots-Linux)
+    p.groups.push(g(vec![
+        flag1(&tr_pick("Tiling em fita com rolagem (85%)", "Scrolling Tape Tiling (PaperWM / Niri)"), "tiling_scrolling", "0"),
+    ], &tr_pick("Tiling", "Tiling"), &tr_pick(
+        "Novas janelas abrem na fita horizontal a 85% da largura (15% da próxima visível). Atalhos: Win+Alt+3 ligar/desligar, Win+Alt+R largura, Win+Alt+H/L ou Setas focar, Win+Alt+Shift+Setas mover.",
+        "New windows append to a horizontal scrolling tape at 85% width (15% next-window peek). Shortcuts: Win+Alt+3 toggle, Win+Alt+R cycle width (25%–100%), Win+Alt+H/L or Arrows focus, Win+Alt+Shift+Arrows move.",
+    )));
     // Organizador Visual (Stage Manager)
     p.groups.push(g(vec![
         flag1("Organizador Visual", "organizador", "0"),

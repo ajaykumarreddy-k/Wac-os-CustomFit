@@ -31,7 +31,7 @@ use crate::revelar;
 use crate::ponteiro;
 use crate::jogo;
 use crate::seletor;
-use crate::{abrir, alertas, atalhos, barras, bloqueio, missioncontrol, quicklook, widgets, atualizacao, boot, brilho, cantos, dashboard, dialogs, encaixe, espacos, genio, gestos, indice, instalados, janelas, palco, limites, menus, migrar, notarapida, pastas, progresso, siri, som, sombras, memoria, tempo};
+use crate::{abrir, alertas, atalhos, barras, bloqueio, missioncontrol, quicklook, widgets, atualizacao, boot, brilho, cantos, dashboard, dialogs, encaixe, espacos, genio, gestos, indice, instalados, janelas, palco, limites, menus, migrar, notarapida, pastas, progresso, siri, som, sombras, memoria, tempo, tiling};
 use crate::{anim, apps, backdrop, central, dock, ilha, launchpad, leve, liquid, log, menubar, mesa, notificacoes, sentinela, shell, spotlight, tray, ui};
 
 const KEY_MARK: usize = 0x5348_4C4C; // teclas que nós mesmos injetamos
@@ -52,6 +52,7 @@ const WM_APP_MACKEY: u32 = WM_APP + 43;
 const WM_APP_EXPOSE: u32 = WM_APP + 44;
 const WM_APP_SIRI: u32 = WM_APP + 45;
 const WM_APP_CICLA: u32 = WM_APP + 47; // GitLab #12: Alt+` (wParam 1 = para trás)
+const WM_APP_TILING: u32 = WM_APP + 48;
 /// do processo vigia do teclado (--teclado-vigia) para a janela ShellVigiaTeclado: uma tecla vista pelo Raw Input
 const WM_APP_TECLA_CRUA: u32 = WM_APP + 101;
 /// alternar_janelas_app (padrão ligado), lido com os ajustes
@@ -683,6 +684,35 @@ unsafe extern "system" fn key_hook(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
         }
         eat(st);
         return LRESULT(1);
+    }
+    if st.win_down && down && alt && !ctrl && !shift && vk == '3' as u32 {
+        if !st.win_combo {
+            eat(st);
+        }
+        post(WM_APP_TILING, 0, 0);
+        return LRESULT(1);
+    }
+    if tiling::is_enabled() && st.win_down && down && alt && !ctrl {
+        let act = if !shift && vk == 'R' as u32 {
+            Some(1)
+        } else if !shift && (is(VK_LEFT) || vk == 'H' as u32) {
+            Some(2)
+        } else if !shift && (is(VK_RIGHT) || vk == 'L' as u32) {
+            Some(3)
+        } else if shift && (is(VK_LEFT) || vk == VK_OEM_COMMA.0 as u32) {
+            Some(4)
+        } else if shift && (is(VK_RIGHT) || vk == VK_OEM_PERIOD.0 as u32) {
+            Some(5)
+        } else {
+            None
+        };
+        if let Some(code) = act {
+            if !st.win_combo {
+                eat(st);
+            }
+            post(WM_APP_TILING, code, 0);
+            return LRESULT(1);
+        }
     }
     if st.win_down && down && (is(VK_LEFT) || is(VK_RIGHT)) && !ctrl && !shift && !alt {
         // Win+←/→: metade da tela (o encaixe do Windows fica desligado enquanto o Shell roda)
@@ -1619,6 +1649,7 @@ fn restore() {
     dialogs::stop();
     janelas::stop();
     encaixe::stop();
+    tiling::stop();
     memoria::stop();
     barras::stop();
     sombras::stop();
@@ -2116,6 +2147,7 @@ fn ajustes_mudaram() {
     refresh_keyboard_flags(shell::so_dock());
     janelas::sincronizar_zen();
     backdrop::reload();
+    tiling::reload();
     anim::REDUCE_MOTION.store(shell::setting("reduzir_movimento", "0") == "1", Ordering::Relaxed);
     ilha::reload();
     {
@@ -2619,6 +2651,18 @@ unsafe extern "system" fn msg_proc(h: HWND, m: u32, w_: WPARAM, l: LPARAM) -> LR
             shell::open_settings("");
             return LRESULT(0);
         }
+        WM_APP_TILING => {
+            match w_.0 {
+                0 => tiling::toggle(),
+                1 => tiling::cycle_width(),
+                2 => tiling::focus_step(false),
+                3 => tiling::focus_step(true),
+                4 => tiling::move_step(false),
+                5 => tiling::move_step(true),
+                _ => {}
+            }
+            return LRESULT(0);
+        }
         WM_APP_SNAP => {
             let fg = GetForegroundWindow();
             if fg.0.is_null() {
@@ -2863,6 +2907,7 @@ pub fn rodar(args: &[String]) -> i32 {
         }
         shell::load_settings();
         backdrop::reload();
+    tiling::reload();
         anim::REDUCE_MOTION.store(shell::setting("reduzir_movimento", "0") == "1", Ordering::Relaxed);
         migrar::registro();
         if shell::setting("finder_volta", "") == "1" {
@@ -2970,6 +3015,7 @@ pub fn rodar(args: &[String]) -> i32 {
             dialogs::start();
             janelas::start();
             encaixe::start();
+            tiling::start();
             crate::desempenho::iniciar();
             memoria::start();
             pastas::start();
