@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-74",
-  "name": "build-74 (wacos-akr)",
-  "published_at": "2026-12-12T03:20:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-74",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Reduced WacOSShell RAM footprint (lowered pinned working set from 200 MB to 64 MB, tightened GPU/private release threshold to 16 MB, 60 s helper & idle working-set trimming).\n- Baked all current CustomFit settings (Golden Gate, Dynamic Island notch, 3-finger gestures, Chennai weather, Mumbai/London clocks, Tiling & Win+D Mission Control) into every binary via customfit_defaults().\n- Release .exe binaries included in releases/build-74/.",
+  "tag_name": "build-75",
+  "name": "build-75 (wacos-akr)",
+  "published_at": "2026-12-12T04:20:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-75",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Fixed Software Update (tools/atualizar-github.ps1) to check ajaykumarreddy-k/Wac-os-CustomFit instead of upstream renzyxreal/WacOS / GitLab.\n- Includes build-74 RAM reduction (64 MB min working set), baked-in CustomFit defaults, PaperWM/Niri Scrolling Tape Tiling, 3-finger swipe, Win+D Mission Control, and Win11 Start/Search collision fixes.",
   "assets": [
     {
-      "name": "WacOS-build-74.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-74/WacOS-build-74.zip"
+      "name": "WacOS-build-75.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-75/WacOS-build-75.zip"
     }
   ]
 }

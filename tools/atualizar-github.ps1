@@ -14,8 +14,8 @@ param([switch]$Verificar, [string]$Saida = '', [string]$Bin = '')
 $ErrorActionPreference = 'Stop'
 # where to look, in order: name, list of the latest version, and the only place its package may come from
 $fontes = @(
-  @{ Nome = 'GitHub'; Manifesto = 'https://api.github.com/repos/renzyxreal/WacOS/releases/latest'; Origem = 'https://github.com/renzyxreal/WacOS/releases/download/' },
-  @{ Nome = 'GitLab'; Manifesto = 'https://gitlab.com/renzyx/WacOS/-/raw/main/atualizacao.json'; Origem = 'https://gitlab.com/renzyx/WacOS/' }
+  @{ Nome = 'GitHub'; Manifesto = 'https://api.github.com/repos/ajaykumarreddy-k/Wac-os-CustomFit/releases/latest'; Origem = 'https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/' },
+  @{ Nome = 'GitHub Raw'; Manifesto = 'https://raw.githubusercontent.com/ajaykumarreddy-k/Wac-os-CustomFit/main/atualizacao.json'; Origem = 'https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/' }
 )
 if (-not $Bin) { $Bin = Join-Path $env:LOCALAPPDATA 'Programs\WacOS\bin' }
 $out = New-Object System.Collections.Generic.List[string]
