@@ -122,6 +122,7 @@ pub fn com_trava<T, F: FnOnce() -> T>(f: F) -> io::Result<T> {
 pub fn gravar_texto_atomico_sem_trava(caminho: &Path, dados: &[u8]) -> io::Result<()> {
     let nome = caminho.file_name().unwrap_or_else(|| OsStr::new("ajustes.txt"));
     let pasta = caminho.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or_else(|| Path::new("."));
+    let _ = std::fs::create_dir_all(pasta);
     let (tmp, mut arquivo) = loop {
         let mut nome_tmp = nome.to_os_string();
         let seq = CONTADOR_TEMP.fetch_add(1, Ordering::Relaxed);
@@ -171,7 +172,7 @@ pub fn atualizar<F: FnOnce(&mut BTreeMap<String, String>)>(caminho: &Path, f: F)
     let _trava = travar_ajustes()?;
     let mut m = match ler(caminho) {
         Ok(m) => m,
-        Err(e) if e.kind() == io::ErrorKind::NotFound => BTreeMap::new(),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => customfit_defaults(),
         Err(e) => return Err(e),
     };
     f(&mut m);
@@ -362,8 +363,8 @@ pub fn customfit_defaults() -> BTreeMap<String, String> {
         ("tempoCidade", "Chennai"),
         ("tempoLat", "13.0878"),
         ("tempoLon", "80.2785"),
-        ("tiling_scrolling", "1"),
-        ("tiling_win_d_mission", "1"),
+        ("tiling_scrolling", "0"),
+        ("tiling_win_d_mission", "0"),
         ("vidro_tinta", "0.33"),
         ("wacos_tarefa", "1"),
         ("widget.calendario", "g:7,0"),

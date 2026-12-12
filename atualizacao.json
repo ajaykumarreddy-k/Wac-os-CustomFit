@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-75",
-  "name": "build-75 (wacos-akr)",
-  "published_at": "2026-12-12T04:20:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-75",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Fixed Software Update (tools/atualizar-github.ps1) to check ajaykumarreddy-k/Wac-os-CustomFit instead of upstream renzyxreal/WacOS / GitLab.\n- Includes build-74 RAM reduction (64 MB min working set), baked-in CustomFit defaults, PaperWM/Niri Scrolling Tape Tiling, 3-finger swipe, Win+D Mission Control, and Win11 Start/Search collision fixes.",
+  "tag_name": "build-76",
+  "name": "build-76 (wacos-akr)",
+  "published_at": "2026-12-12T18:55:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-76",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Single-file installer WacOS-CustomFit-Setup.exe: installs complete bin/, icones/, sons/, cursor/, tools/, registers WacOS logon task, and launches WacOS with zero missing icons or glitches.\n- Fixed %APPDATA%\\Shell directory creation and default seeding in ajustes.rs (fixes time preset & settings saving on fresh laptops).\n- Tiling features (tiling_scrolling, tiling_win_d_mission) start OFF by default; all CustomFit presets baked in.\n- Built with WACOS_RES embedded icon resources.",
   "assets": [
     {
-      "name": "WacOS-build-75.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-75/WacOS-build-75.zip"
+      "name": "WacOS-build-76.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-76/WacOS-build-76.zip"
     }
   ]
 }
