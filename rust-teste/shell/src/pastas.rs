@@ -77,16 +77,24 @@ fn invisivel(h: HWND, on_: bool) {
             let _ = SetLayeredWindowAttributes(h, COLORREF(0), 0, LWA_ALPHA);
             let mut r = RECT::default();
             let _ = GetWindowRect(h, &mut r);
-            let _ = SetPropW(h, w!("ShellPastaX"), HANDLE(r.left as isize as *mut _));
-            let _ = SetPropW(h, w!("ShellPastaY"), HANDLE(r.top as isize as *mut _));
+            if r.left > -16000 && r.top > -16000 && GetPropW(h, w!("ShellPastaX")).is_invalid() {
+                let _ = SetPropW(h, w!("ShellPastaX"), HANDLE(r.left as isize as *mut _));
+                let _ = SetPropW(h, w!("ShellPastaY"), HANDLE(r.top as isize as *mut _));
+            }
             let _ = SetWindowPos(h, None, -32000, -32000, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
         } else {
-            let (x, y) = (GetPropW(h, w!("ShellPastaX")).0 as isize as i32, GetPropW(h, w!("ShellPastaY")).0 as isize as i32);
-            if x != 0 || y != 0 {
-                let _ = SetWindowPos(h, None, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+            let has_x = !GetPropW(h, w!("ShellPastaX")).is_invalid();
+            let (mut x, mut y) = (GetPropW(h, w!("ShellPastaX")).0 as isize as i32, GetPropW(h, w!("ShellPastaY")).0 as isize as i32);
+            let _ = RemovePropW(h, w!("ShellPastaX"));
+            let _ = RemovePropW(h, w!("ShellPastaY"));
+            if !has_x || x <= -16000 || y <= -16000 {
+                x = 120;
+                y = 80;
             }
+            let _ = SetWindowPos(h, None, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
             let _ = SetLayeredWindowAttributes(h, COLORREF(0), 255, LWA_ALPHA);
             SetWindowLongPtrW(h, GWL_EXSTYLE, ex & !(WS_EX_LAYERED.0 as isize));
+            let _ = SetWindowPos(h, None, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
         }
     }
 }
@@ -182,6 +190,7 @@ fn handle(hv: isize) {
             if IsWindow(h).as_bool() {
                 invisivel(h, false);
                 let _ = ShowWindowAsync(h, SW_SHOWNORMAL);
+                let _ = SetForegroundWindow(h);
             }
             log!("pastas: deixei no Explorador ({})", if folder.is_empty() { "pasta especial" } else { &folder });
             CoUninitialize();

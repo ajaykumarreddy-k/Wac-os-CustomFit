@@ -1,13 +1,13 @@
 {
-  "tag_name": "build-76",
-  "name": "build-76 (wacos-akr)",
-  "published_at": "2026-12-12T18:55:00Z",
-  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-76",
-  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Single-file installer WacOS-CustomFit-Setup.exe: installs complete bin/, icones/, sons/, cursor/, tools/, registers WacOS logon task, and launches WacOS with zero missing icons or glitches.\n- Fixed %APPDATA%\\Shell directory creation and default seeding in ajustes.rs (fixes time preset & settings saving on fresh laptops).\n- Tiling features (tiling_scrolling, tiling_win_d_mission) start OFF by default; all CustomFit presets baked in.\n- Built with WACOS_RES embedded icon resources.",
+  "tag_name": "build-77",
+  "name": "build-77 (wacos-akr)",
+  "published_at": "2026-12-12T19:35:00Z",
+  "html_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/tag/build-77",
+  "body": "WacOS CustomFit (wacos-akr) by ajaykumarreddy-k, based on renzyxreal/WacOS.\n\n- Fixed Control Panel (::{26EE0668-A00A-44D7-9371-BEB064C98683}) not appearing on screen when opened from Spotlight (pastas.rs invisivel position/style restore).\n- Includes single-file installer WacOS-CustomFit-Setup.exe, fresh-laptop settings/time-preset fix, Tiling OFF by default, and all CustomFit presets baked in.",
   "assets": [
     {
-      "name": "WacOS-build-76.zip",
-      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-76/WacOS-build-76.zip"
+      "name": "WacOS-build-77.zip",
+      "browser_download_url": "https://github.com/ajaykumarreddy-k/Wac-os-CustomFit/releases/download/build-77/WacOS-build-77.zip"
     }
   ]
 }
